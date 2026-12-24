@@ -1,0 +1,19 @@
+name: Build ANCIENT LEGENDS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare project
+        run: |
+          mkdir extracted
+          unzip -q "*.zip" -d extracted
+          PROJECT=$(find extracted -name package.json -print -quit)
+          cd "$(dirname "$PROJECT")"
+          npm install
+          npm run build
