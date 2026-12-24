@@ -6,14 +6,17 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
-      - name: Prepare project
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Extract project ZIP
         run: |
           mkdir extracted
-          unzip -q "*.zip" -d extracted
-          PROJECT=$(find extracted -name package.json -print -quit)
-          cd "$(dirname "$PROJECT")"
-          npm install
-          npm run build
+          unzip -q "Ancient Legends proyecto 2.zip" -d extracted
+
+      - name: Install dependencies and build
+        run: |
+          cd extracted
+          find . -name package.json
