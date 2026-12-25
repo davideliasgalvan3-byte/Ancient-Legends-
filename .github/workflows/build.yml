@@ -1,17 +1,24 @@
-name: Build ANCIENT LEGENDS
+name: Build and Publish ANCIENT LEGENDS
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Download project
         uses: actions/checkout@v4
 
-      - name: Extract project ZIP
+      - name: Extract project
         run: |
           mkdir extracted
           unzip -q "Ancient Legends proyecto 2.zip" -d extracted
@@ -26,10 +33,21 @@ jobs:
           cd "$(dirname "$PROJECT")"
           npm install
           npm run build
+          mkdir -p "$GITHUB_WORKSPACE/site"
+          cp -R dist/. "$GITHUB_WORKSPACE/site/"
 
-      - name: Upload game
-        uses: actions/upload-artifact@v4
+      - name: Upload Pages
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: ancient-legends-build
-          path: extracted/**/dist/
-          if-no-files-found: error
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish game
+        id: deployment
+        uses: actions/deploy-pages@v4
