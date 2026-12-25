@@ -32,7 +32,7 @@ jobs:
           fi
           cd "$(dirname "$PROJECT")"
           npm install
-          npm run build
+          npm run build -- --base=/Ancient-Legends-/
           mkdir -p "$GITHUB_WORKSPACE/site"
           cp -R dist/. "$GITHUB_WORKSPACE/site/"
 
