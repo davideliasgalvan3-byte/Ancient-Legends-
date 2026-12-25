@@ -16,7 +16,20 @@ jobs:
           mkdir extracted
           unzip -q "Ancient Legends proyecto 2.zip" -d extracted
 
-      - name: Install dependencies and build
+      - name: Build game
         run: |
-          cd extracted
-          find . -name package.json
+          PROJECT=$(find extracted -name package.json -print -quit)
+          if [ -z "$PROJECT" ]; then
+            echo "No se encontró package.json"
+            exit 1
+          fi
+          cd "$(dirname "$PROJECT")"
+          npm install
+          npm run build
+
+      - name: Upload game
+        uses: actions/upload-artifact@v4
+        with:
+          name: ancient-legends-build
+          path: extracted/**/dist/
+          if-no-files-found: error
