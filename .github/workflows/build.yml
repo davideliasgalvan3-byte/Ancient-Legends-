@@ -21,7 +21,7 @@ jobs:
       - name: Extract project
         run: |
           mkdir extracted
-          unzip -q "Ancient Legends proyecto 2.zip" -d extracted
+          unzip -q "ancient-legends-etapa14-tactil.zip" -d extracted
 
       - name: Build game
         run: |
